@@ -54,9 +54,10 @@
 > 模拟玩家发送一个文本`talkAs(player,'消息')`
 ## getPlayerList
 > 获取玩家列表`getPlayerList()`
-## getPlayerInfo & getActorInfo
+## getPlayerInfo & getActorInfo & getActorInfoEx
 > 获取玩家信息`getPlayerInfo(player)`<br>
 > 获取生物信息`getActorInfo(actor)`
+> 获取玩家/生物的nbt信息`getActorInfoEx(player|actor)`
 ## getPlayerPerm & setPlayerPerm
 > 获取玩家权限`getPlayerPerm(player)`<br>
 > 设置玩家权限`setPlayerPerm(player, 1)`
