@@ -44,14 +44,13 @@
 > 向玩家发送一个原始文本`tellraw(player,'消息')`<br>
 > 向玩家发送各种消息`tellrawEx(player,'消息',TextPacketType)`
 `TextPacketType:`
-  `Raw           = 0,`
-  `Chat          = 1,`
-  `JukeboxPopup  = 4,`
-  `SystemMessage = 6,`
-  `Whisper       = 7,`
-  `Announcement  = 8,`
-  `TextObject    = 9,`
-
+  `Raw           = 0`
+  `Chat          = 1`
+  `JukeboxPopup  = 4`
+  `SystemMessage = 6`
+  `Whisper       = 7`
+  `Announcement  = 8`
+  `TextObject    = 9`<br>
 > 模拟玩家发送一个文本`talkAs(player,'消息')`
 ## getPlayerList
 > 获取玩家列表`getPlayerList()`
