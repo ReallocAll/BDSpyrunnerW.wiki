@@ -43,7 +43,7 @@
 ## tellraw & tellrawEx & talkAs
 > 向玩家发送一个原始文本`tellraw(player,'消息')`<br>
 > 向玩家发送各种消息`tellrawEx(player,'消息',TextPacketType)`
-`TextPacketType:`
+`(int)TextPacketType:`
   `Raw           = 0`
   `Chat          = 1`
   `JukeboxPopup  = 4`
