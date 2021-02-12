@@ -40,8 +40,18 @@
 ## runcmd & runcmdAs
 > 控制台发出命令`runcmd('say 消息')`<br>
 > 玩家发出命令`runcmdAs(player,'/help')`
-## tellraw & talkAs
+## tellraw & tellrawEx & talkAs
 > 向玩家发送一个原始文本`tellraw(player,'消息')`<br>
+> 向玩家发送各种消息`tellrawEx(player,'消息',TextPacketType)`
+`TextPacketType:`
+  `Raw           = 0,`
+  `Chat          = 1,`
+  `JukeboxPopup  = 4,`
+  `SystemMessage = 6,`
+  `Whisper       = 7,`
+  `Announcement  = 8,`
+  `TextObject    = 9,`
+
 > 模拟玩家发送一个文本`talkAs(player,'消息')`
 ## getPlayerList
 > 获取玩家列表`getPlayerList()`
@@ -86,7 +96,7 @@
 > `slot - (int)背包格子`<br>
 > 获取玩家背包信息`getPlayerItems(player)`<br>
 > 获取玩家末影箱`getPlayerEnderChests(player)`
-## addItemEx & removeItem & setPlayerHand &setPlayerItems & setPlayerEnderChests
+## addItemEx & removeItem & setPlayerHand & setPlayerItems & setPlayerEnderChests
 > 玩家物品nbt设置
 > ```py
 > #增加一个物品
