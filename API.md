@@ -68,7 +68,7 @@
 > 设置玩家名字`setName(player, 'name')`
 > ## getPlayerScore & modifyPlayerScore
 > 获取玩家分数`getPlayerScore(player, 'test')`<br>
-> 设置玩家分数`modifyPlayerScore(player, 'test',mode)`
+> 设置玩家分数`modifyPlayerScore(player, 'test', 1, mode)`
 > `mode - 修改模式{0,1,2}(对应set,add,remove)`
 > ## setBossBar & removeBossBar
 > 设置玩家BossBar`setBossBar(player, '标题', percent)`
