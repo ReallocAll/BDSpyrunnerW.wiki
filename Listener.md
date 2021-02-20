@@ -177,3 +177,7 @@
 * playersnum – 玩家分数
 * objectivename – 对象实际名称
 * objectivedisname - 对象显示名称
+## 玩家移动
+拦截可否：否<br>
+回传数据：
+* player - 玩家指针
