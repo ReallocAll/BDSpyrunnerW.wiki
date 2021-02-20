@@ -15,7 +15,9 @@ BDSpyrunner是一个用于在BDS编写py插件的平台，它提供了多种监�
 BDSpyrunner成功加载后，即可开始编写插件了，可在以下页面获得一些帮助。
 * [API接口](https://github.com/twoone-3/BDSpyrunner/wiki/API)
 * [监听器](https://github.com/twoone-3/BDSpyrunner/wiki/Listener)
+在控制台输入`pydebug`即可进入debug模式，
+再次输入即可退出
 ## 联系我们
 QQ group : 1167270197
-## insufficient
+## 不足
 由于cpython对多线程的支持极差，所以插件不能使用threading模块
