@@ -1,6 +1,8 @@
 * API模块导入请使用`import mc`或`form mc import *`
 
 # Tool
+## getVersion
+返回一个当前pyr的版本号
 ## setListener
 设置监听器
 详细用法请查看[Listener](https://github.com/twoone-3/BDSpyrunner/wiki/Listener)
@@ -107,6 +109,12 @@ setPlayerItems(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherit
 #设置玩家末影箱
 setPlayerEnderChests(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherite_sword", "WasPickedUp1": 0, "tag10": {"RepairCost3": 3, "display10": {"Name8": "下界合金剑"}, "ench9": [{"id2": 9, "lvl2": 5}, {"id2": 13, "lvl2": 2}]}}]')
 ```
+## getBlock
+获取指定位置的方块信息
+`getBlock(x,y,z,dimensionid)`
+## setBlock
+设置指定位置的方块
+`setBlock('Stone',x,y,z,dimensionid)`
 
 # Listener相关组件
 ## createScoreBoardId & getScoreBoardId
