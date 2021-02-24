@@ -15,4 +15,4 @@ BDSpyrunner成功加载后，即可开始编写插件了，可在以下页面获
 ## 联系我们
 QQ group : 1167270197
 ## 不足
-由于cpython对多线程的支持极差，所以插件不能使用threading模块
+插件暂时不能使用threading模块
