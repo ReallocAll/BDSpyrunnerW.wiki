@@ -1,7 +1,6 @@
 # 监听器注册机制
 `注:当只回传一个数据时，仅传递值而不传递字典`
-## 后台输入
-English Listener：onConsoleInput<br>
+## 后台输入<br>English Listener：onConsoleInput
 拦截可否：是<br>
 回传数据：
 * cmd – 指令数据
