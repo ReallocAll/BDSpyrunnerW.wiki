@@ -34,7 +34,7 @@ setTimer(fn, 20)
 设置服务器motd`setServerMotd('服务器名字')`
 ## getBlock & setBlock
 获取指定位置的方块信息
-`getBlock(x,y,z,dimensionid)`
+`getBlock(x,y,z,dimensionid)`<br>
 设置指定位置的方块
 `setBlock('Stone',x,y,z,dimensionid)`
 
