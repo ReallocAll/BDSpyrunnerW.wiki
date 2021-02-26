@@ -32,6 +32,11 @@ setTimer(fn, 20)
 添加指令说明`setCommandDescription('test','说明')`
 ## setServerMotd
 设置服务器motd`setServerMotd('服务器名字')`
+## getBlock & setBlock
+获取指定位置的方块信息
+`getBlock(x,y,z,dimensionid)`
+设置指定位置的方块
+`setBlock('Stone',x,y,z,dimensionid)`
 
 # player & actor 组件
 * 参数`player`-玩家指针
@@ -113,13 +118,6 @@ setPlayerItems(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherit
 #设置玩家末影箱
 setPlayerEnderChests(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherite_sword", "WasPickedUp1": 0, "tag10": {"RepairCost3": 3, "display10": {"Name8": "下界合金剑"}, "ench9": [{"id2": 9, "lvl2": 5}, {"id2": 13, "lvl2": 2}]}}]')
 ```
-## getBlock
-获取指定位置的方块信息
-`getBlock(x,y,z,dimensionid)`
-## setBlock
-设置指定位置的方块
-`setBlock('Stone',x,y,z,dimensionid)`
-
 # Listener相关组件
 ## createScoreBoardId & getScoreBoardId
 `注：此函数为计分板改变监听相关组件`<br>
