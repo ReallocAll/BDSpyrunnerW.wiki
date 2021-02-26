@@ -12,6 +12,7 @@ def use(e):
     print(e['player']) #玩家指针
     return True #返回False可拦截事件
 setListener('使用物品', use)
+#or: setListener('onUseItem', use)
 ```
 ## setTimer & removeTimer
 设置/移除 一个定时执行的函数
