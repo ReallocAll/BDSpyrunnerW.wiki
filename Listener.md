@@ -4,8 +4,7 @@
 拦截可否：是<br>
 回传数据：
 * cmd – 指令数据
-## 后台输出
-English Listener：onConsoleOutput<br>
+## 后台输出<br>English Listener：onConsoleOutput
 拦截可否：是<br>
 回传数据：
 * output – 输出信息
