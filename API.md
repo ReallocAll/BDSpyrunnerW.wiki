@@ -1,8 +1,8 @@
-* API模块导入请使用`import mc`或`form mc import *`
+* 内置模块导入请使用`import mc`或`form mc import *`
 
 # Tool
 ## getVersion
-返回一个当前pyr的版本号
+返回一个当前加载平台的版本号
 ## setListener
 设置监听器
 详细用法请查看[Listener](https://github.com/twoone-3/BDSpyrunner/wiki/Listener)
