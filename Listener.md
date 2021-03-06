@@ -21,7 +21,7 @@
 回传数据：
 * actor – 被攻击实体指针
 * player - 玩家指针
-## 选择表单 | onPlayerAttack
+## 选择表单 | onSelectForm
 拦截可否：是<br>
 回传数据：
 * formid – 表单ID
