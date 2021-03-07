@@ -8,11 +8,11 @@
 拦截可否：是<br>
 回传数据：
 * output – 输出信息
-## 加入游戏 | onPlyaerJoin
+## 加入游戏 | onPlayerJoin
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
-## 离开游戏 | onPlyaerLeft
+## 离开游戏 | onPlayerLeft
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
