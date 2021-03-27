@@ -119,6 +119,12 @@ setPlayerItems(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherit
 #设置玩家末影箱
 setPlayerEnderChests(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherite_sword", "WasPickedUp1": 0, "tag10": {"RepairCost3": 3, "display10": {"Name8": "下界合金剑"}, "ench9": [{"id2": 9, "lvl2": 5}, {"id2": 13, "lvl2": 2}]}}]')
 ```
+## getStructure & setStructure
+获取/放置一个结构<br>
+获取两个坐标之间的结构，did是维度ID，返回值是结构JSON字符串<br>
+`struct = mc.getStructure(x1,y1,z1,x2,y2,z2,did)`
+在xyz设放置一个结构，did是维度ID，struct是结构JSON字符串<br>
+`mc.setStructure(struct,x,y,z,0)`
 # Listener相关组件
 ## createScoreBoardId & getScoreBoardId
 `注：此函数为计分板改变监听相关组件`<br>
