@@ -28,7 +28,10 @@ setTimer(fn, 20)
 获取共享数据`getShareData('key')`
 ## logout
 向控制台发送输出消息
-`logout('消息')`
+`logout('msg')`
+## runcmd
+执行一条命令
+`runcmd('list')`
 ## setCommandDescription
 添加指令说明`setCommandDescription('test','说明')`
 ## setServerMotd
@@ -42,12 +45,10 @@ setTimer(fn, 20)
 # player & actor 组件
 * 参数`player`-玩家指针
 * 参数`actor`-生物指针
-## runcmd & runcmdAs
-控制台发出命令`runcmd('say 消息')`<br>
-玩家发出命令`runcmdAs(player,'/help')`
-## tellraw & tellrawEx & talkAs
-向玩家发送一个原始文本`tellraw(player,'消息')`<br>
-向玩家发送各种消息`tellrawEx(player,'消息',TextPacketType)`
+## sendCommandPacket
+模拟玩家执行命令`player.sendCommandPacket('/help')`
+## sendTextPacket
+向玩家发送一个文本包`player.sendTextPacket('消息',TextPacketType)`<br>
 `(int)TextPacketType:`
   `Raw           = 0`
   `Chat          = 1`
@@ -56,7 +57,6 @@ setTimer(fn, 20)
   `Whisper       = 7`
   `Announcement  = 8`
   `TextObject    = 9`<br>
-模拟玩家发送一个文本`talkAs(player,'消息')`
 ## getPlayerList
 获取玩家列表`getPlayerList()`
 ## getPlayerInfo & getActorInfo & getActorInfoEx
