@@ -41,10 +41,19 @@ setTimer(fn, 20)
 `getBlock(x,y,z,dimensionid)`<br>
 设置指定位置的方块
 `setBlock('Stone',x,y,z,dimensionid)`
+## getPlayerList
+获取玩家列表`getPlayerList()`
 
-# player & actor 组件
-* 参数`player`-玩家指针
-* 参数`actor`-生物指针
+# Entity
+数据
+* name - 实体名字（可修改）
+* uuid - 玩家UUID
+* xuid - 玩家XUID
+* pos - 实体坐标
+* isstand - 实体是否站立在方块上
+* health - 实体当前生命
+* maxhealth - 实体最大生命
+* permissions - 玩家权限值（可修改，有0,1,2,3,4）
 ## sendCommandPacket
 模拟玩家执行命令`player.sendCommandPacket('/help')`
 ## sendTextPacket
@@ -57,43 +66,32 @@ setTimer(fn, 20)
   `Whisper       = 7`
   `Announcement  = 8`
   `TextObject    = 9`<br>
-## getPlayerList
-获取玩家列表`getPlayerList()`
-## getPlayerInfo & getActorInfo & getActorInfoEx
-获取玩家信息`getPlayerInfo(player)`<br>
-获取生物信息`getActorInfo(actor)`<br>
-获取玩家/生物的nbt信息`getActorInfoEx(player|actor)`
-## getPlayerPerm & setPlayerPerm
-获取玩家权限`getPlayerPerm(player)`<br>
-设置玩家权限`setPlayerPerm(player, 1)`
 ## teleport & transferServer
-传送玩家到指定坐标`teleport(player, X, Y, Z, dimensionid)`
+传送玩家到指定坐标`player.teleport(X, Y, Z, dimensionid)`
 `X - x,Y - y,Z - z,dimensionid - 维度ID`<br>
-传送玩家到指定服务器`transferServer(player, '127.0.0.1', 19132)`
+传送玩家到指定服务器`player.transferServer('127.0.0.1', 19132)`
 ## addLevel
-增加玩家经验等级`addLevel(player, 1)`
-## setName
-设置玩家名字`setName(player, 'name')`
-## getPlayerScore & modifyPlayerScore
-获取玩家分数`getPlayerScore(player, 'test')`<br>
-设置玩家分数`modifyPlayerScore(player, 'test', 1, mode)`
+增加玩家经验等级`player.addLevel(1)`
+## getScore & modifyScore
+获取玩家分数`player.getScore('test')`<br>
+修改玩家分数`player.modifyScore('test', 1, mode)`
 `mode - 修改模式{0,1,2}(对应set,add,remove)`
 ## setBossBar & removeBossBar
-设置玩家BossBar`setBossBar(player, '标题', percent)`
+设置玩家BossBar`player.setBossBar('title', percent)`
 `percent - 血条百分比(min:0,max:1)`<br>
-移除玩家BossBar`removeBossBar(player)`
+移除玩家BossBar`player.removeBossBar()`
 ## setSidebar & removeSidebar
-设置玩家自定义侧边栏`setSidebar(player, '自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
-移除玩家自定义侧边栏`removeSidebar(player)`
+设置玩家自定义侧边栏`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
+移除玩家自定义侧边栏`player.removeSidebar()`
 ## sendSimpleForm & sendModalForm & sendCustomForm
 发送表单
 ```py
 #向指定的玩家发送一个简单表单
-sendSimpleForm(player, '致命选项', '请选择：', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')
+player.sendSimpleForm('致命选项', '请选择：', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')
 #向指定的玩家发送一个模式对话框
-sendModalForm(player, '没有第三个选项', '请选择：', '生存', '死亡')
+player.sendModalForm('没有第三个选项', '请选择：', '生存', '死亡')
 #向指定的玩家发送一个自定义表单
-sendCustomForm(player,'{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')
+player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')
 ```
 ## getPlayerHand & getPlayerArmor & <br>getPlayerItem & getPlayerItems & getPlayerEnderChests 
 获取玩家手持物品`getPlayerHand(player)`<br>
