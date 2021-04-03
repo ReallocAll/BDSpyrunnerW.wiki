@@ -58,31 +58,34 @@ setTimer(fn, 20)
 模拟玩家执行命令`player.sendCommandPacket('/help')`
 ## sendTextPacket
 向玩家发送一个文本包`player.sendTextPacket('消息',TextPacketType)`<br>
-`(int)TextPacketType:`
-  `Raw           = 0`
-  `Chat          = 1`
-  `JukeboxPopup  = 4`
-  `SystemMessage = 6`
-  `Whisper       = 7`
-  `Announcement  = 8`
-  `TextObject    = 9`<br>
+```cpp
+enum class TextPacketType : char {
+  Raw           = 0,
+  Chat          = 1,
+  JukeboxPopup  = 4,
+  SystemMessage = 6,
+  Whisper       = 7,
+  Announcement  = 8,
+  TextObject    = 9,
+};
+```
 ## teleport & transferServer
-传送玩家到指定坐标`player.teleport(X, Y, Z, dimensionid)`
-`X - x,Y - y,Z - z,dimensionid - 维度ID`<br>
-传送玩家到指定服务器`player.transferServer('127.0.0.1', 19132)`
+传送玩家到指定坐标<br>`player.teleport(X, Y, Z, dimensionid)`
+传送玩家到指定服务器<br>`player.transferServer('127.0.0.1', 19132)`
 ## addLevel
-增加玩家经验等级`player.addLevel(1)`
+增加玩家经验等级<br>`player.addLevel(1)`
 ## getScore & modifyScore
-获取玩家分数`player.getScore('test')`<br>
-修改玩家分数`player.modifyScore('test', 1, mode)`
-`mode - 修改模式{0,1,2}(对应set,add,remove)`
+获取玩家分数<br>`player.getScore('test')`<br>
+修改玩家分数<br>`player.modifyScore('test', 1, mode)`
+mode - 修改模式<br>
+{0:set,1:add,2:remove}
 ## setBossBar & removeBossBar
-设置玩家BossBar`player.setBossBar('title', percent)`
-`percent - 血条百分比(min:0,max:1)`<br>
-移除玩家BossBar`player.removeBossBar()`
+设置玩家BossBar<br>`player.setBossBar('title', percent)`<br>
+percent - 血条百分比(min:0,max:1)<br>
+移除玩家BossBar<br>`player.removeBossBar()`
 ## setSidebar & removeSidebar
-设置玩家自定义侧边栏`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
-移除玩家自定义侧边栏`player.removeSidebar()`
+设置玩家自定义侧边栏<br>`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
+移除玩家自定义侧边栏<br>`player.removeSidebar()`
 ## sendSimpleForm & sendModalForm & sendCustomForm
 发送表单
 ```py
@@ -93,29 +96,12 @@ player.sendModalForm('没有第三个选项', '请选择：', '生存', '死亡'
 #向指定的玩家发送一个自定义表单
 player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')
 ```
-## getPlayerHand & getPlayerArmor & <br>getPlayerItem & getPlayerItems & getPlayerEnderChests 
-获取玩家手持物品`getPlayerHand(player)`<br>
-获取玩家装备栏`getPlayerArmor(players,slot)`
-`slot - (int)背包格子`<br>
-获取玩家物品信息`getPlayerItem(player,slot)`
-`slot - (int)背包格子`<br>
-获取玩家背包信息`getPlayerItems(player)`<br>
-获取玩家末影箱`getPlayerEnderChests(player)`
-## addItemEx & removeItem & setPlayerHand &<br>setPlayerArmor & setPlayerItems & setPlayerEnderChests
-玩家物品nbt设置
+## getAllItem & setAllItem
+获取/设置玩家所有物品<br>
+共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
 ```py
-#增加一个物品
-addItemEx(player,'{"Count1": 1,"Damage2":0,"Name8":"minecraft:netherite_sword","WasPickedUp1":0,"tag10":{"RepairCost3":3,"display10":{"Name8":"下界合金剑"},"ench9":[{"id2":9,"lvl2": 5},{"id2":13,"lvl2":2}]}}')
-#移除物品
-removeItem(player,slot,num)#slot-(int)背包格子,num-(int)数量
-#设置玩家手持物品
-setPlayerHand(player,'{"Count1": 1,"Damage2":0,"Name8":"minecraft:netherite_sword","WasPickedUp1":0,"tag10":{"RepairCost3":3,"display10":{"Name8":"下界合金剑"},"ench9":[{"id2":9,"lvl2": 5},{"id2":13,"lvl2":2}]}}')
-#设置玩家装备栏
-setPlayerArmor(player,slot,'{"Count1": 1,"Damage2":0,"Name8":"minecraft:netherite_sword","WasPickedUp1":0,"tag10":{"RepairCost3":3,"display10":{"Name8":"下界合金剑"},"ench9":[{"id2":9,"lvl2": 5},{"id2":13,"lvl2":2}]}}')
-#设置玩家背包
-setPlayerItems(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherite_sword", "WasPickedUp1": 0, "tag10": {"RepairCost3": 3, "display10": {"Name8": "下界合金剑"}, "ench9": [{"id2": 9, "lvl2": 5}, {"id2": 13, "lvl2": 2}]}}]')
-#设置玩家末影箱
-setPlayerEnderChests(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:netherite_sword", "WasPickedUp1": 0, "tag10": {"RepairCost3": 3, "display10": {"Name8": "下界合金剑"}, "ench9": [{"id2": 9, "lvl2": 5}, {"id2": 13, "lvl2": 2}]}}]')
+items = player.getAllItem()
+player.setAllItem(items)
 ```
 ## getStructure & setStructure
 获取/放置一个结构<br>
@@ -123,11 +109,7 @@ setPlayerEnderChests(player,'[{"Count1": 1, "Damage2": 0, "Name8": "minecraft:ne
 `struct = mc.getStructure(x1,y1,z1,x2,y2,z2,did)`
 在xyz设放置一个结构，did是维度ID，struct是结构JSON字符串<br>
 `mc.setStructure(struct,x,y,z,0)`
-# Listener相关组件
-## createScoreBoardId & getScoreBoardId
-`注：此函数为计分板改变监听相关组件`<br>
-为玩家创建一个计分板ID`createScoreBoardId(player)`<br>
-获取玩家的计分板ID`getScoreBoardId(player)`
+# 特殊API
 ## setDamage
 `注：此函数仅在生物受伤监听下调用才能生效`<br>
 设置生物受伤的伤害值`setDamage(damage)`
