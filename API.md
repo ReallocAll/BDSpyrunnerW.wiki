@@ -1,7 +1,4 @@
-* 内置模块导入请使用`import mc`或`form mc import *`
-
-# Tool
-通用数据处理函数
+# 通用数据处理函数
 ## getVersion
 返回一个当前加载平台的版本号
 ## setListener
@@ -15,15 +12,13 @@ def use(e):
 setListener('使用物品', use)
 #or: setListener('onUseItem', use)
 ```
-## setTimer & removeTimer
-设置/移除 一个定时执行的函数
+## newThread
+创建一个新线程
 ```py
-def fn():
-    print('我是函数呀')
-    removeTimer(fn)
-setTimer(fn, 20)
+def func():
+    print('这是一个新线程')
+newThread(func)
 ```
-`注意`第二个参数是以mc的tick为单位，1tick=0.05s，而且计时器在服务器启动后才能运作
 ## setShareData & getShareData
 设置共享数据`setShareData('key', 1)`<br>
 获取共享数据`getShareData('key')`
