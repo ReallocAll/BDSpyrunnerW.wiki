@@ -1,6 +1,7 @@
 * 内置模块导入请使用`import mc`或`form mc import *`
 
 # Tool
+通用数据处理函数
 ## getVersion
 返回一个当前加载平台的版本号
 ## setListener
@@ -45,7 +46,8 @@ setTimer(fn, 20)
 获取玩家列表`getPlayerList()`
 
 # Entity
-数据
+> 这是一个使用cpp定义的Python类
+* 它有以下属性
 * name - 实体名字（可修改）
 * uuid - 玩家UUID
 * xuid - 玩家XUID
@@ -54,6 +56,10 @@ setTimer(fn, 20)
 * health - 实体当前生命
 * maxhealth - 实体最大生命
 * permissions - 玩家权限值（可修改，有0,1,2,3,4）
+* 获取属性就像这样:`player.name`
+> Q:属性是储存在每个对象里吗？那样会不会很耗内存？<br>
+> A:不是，对象只存了一个实体指针，取属性时通过指针获取，相比老版本的getPlayerInfo，这种取属性的做法更加高效而且易于使用
+* Entity的成员函数
 ## sendCommandPacket
 模拟玩家执行命令`player.sendCommandPacket('/help')`
 ## sendTextPacket
