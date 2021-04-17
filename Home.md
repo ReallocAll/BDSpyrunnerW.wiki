@@ -1,5 +1,6 @@
 # 简介
-`BDSpyrunner`是一个使用了CPython的插件加载平台，它通过内置的`mc`模块提供了多种监听器和函数，你也可以使用C/C++开发pyd进行扩展
+`BDSpyrunner`是一个运行在BDS(Bedrock Dedicated Server)的的插件加载平台，
+它通过使用CPython与Detours给Python提供多种监听器和API函数，简化了插件开发成本，你也可以使用C/C++开发pyd进行扩展
 # 安装
 * 您可以使用BDXCore或者LiteLoader加载`BDSpyrunner`
 * 请前往 https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe 下载安装Python 记得勾选添加到环境变量(Path)
