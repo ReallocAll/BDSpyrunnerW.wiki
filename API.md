@@ -15,10 +15,10 @@
 参数:str,function<br>
 返回值:none<br>
 介绍:设置function作为str事件监听器<br>
-## newThread
-参数:function<br>
+## setTimeout
+参数:function,long<br>
 返回值:none<br>
-介绍:创建一个新线程并在新线程执行function<br>
+介绍:延时a2(ms)执行function<br>
 ## setShareData
 参数:str,object<br>
 返回值:none<br>
@@ -132,7 +132,7 @@
 介绍:传送玩家到指定服务器<br>
 ## getScore
 参数:str<br>
-返回值:none<br>
+返回值:long<br>
 介绍:获取玩家计分板分数<br>
 ## modifyScore
 参数:str,long,long<br>
@@ -163,16 +163,16 @@
 介绍:移除玩家自定义侧边栏<br>
 ## sendSimpleForm
 参数:str,str,str<br>
-返回值:none<br>
+返回值:long<br>
 介绍:向指定的玩家发送一个简单表单<br>
 例:player.sendSimpleForm('致命选项', '请选择:', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')<br>
 ## sendModalForm
 参数:str,str,str,str<br>
-返回值:none<br>
+返回值:long<br>
 介绍:向指定的玩家发送一个模式对话框<br>
 例:player.sendModalForm('没有第三个选项', '请选择:', '生存', '死亡')<br>
 ## sendCustomForm
 参数:str<br>
-返回值:none<br>
+返回值:long<br>
 介绍:向指定的玩家发送一个自定义表单<br>
 例:player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')<br>

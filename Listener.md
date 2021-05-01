@@ -1,34 +1,34 @@
 # 监听器关键字列表
 * 注:当只回传一个数据时，仅传递值而不传递字典
-* 设置监听器时，关键字可以是中文也可以是英文
-## 后台输入 | onConsoleInput
+* 设置监听器时，关键字只能是英文
+## onConsoleInput
 拦截可否：是<br>
 回传数据：
 * cmd – 指令数据
-## 后台输出 | onConsoleOutput
+## onConsoleOutput
 拦截可否：是<br>
 回传数据：
 * output – 输出信息
-## 加入游戏 | onPlayerJoin
+## onPlayerJoin
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
-## 离开游戏 | onPlayerLeft
+## onPlayerLeft
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
-## 玩家攻击 | onPlayerAttack
+## onPlayerAttack
 拦截可否：是<br>
 回传数据：
 * actor – 被攻击实体指针
 * player - 玩家指针
-## 选择表单 | onSelectForm
+## onSelectForm
 拦截可否：是<br>
 回传数据：
 * formid – 表单ID
 * selected – 表单回传的选择项信息
 * player - 玩家指针
-## 使用物品 | onUseItem
+## onUseItem
 `注：Win10客户端使用物品事件会在单次点击内触发多次`<br>
 拦截可否：是<br>
 回传数据：
@@ -37,41 +37,41 @@
 * itemaux – 物品特殊值
 * itemname – 物品名称
 * player - 玩家指针<br>
-## 放置方块 | onPlaceBlock
+## onPlaceBlock
 拦截可否：是<br>
 回传数据：
 * position – 操作方块所在位置
 * blockid – 方块ID
 * blockname – 方块名称
 * player - 玩家指针
-## 破坏方块 | onDestroyBlock
+## onDestroyBlock
 拦截可否：是<br>
 回传数据：
 * position – 操作方块所在位置
 * blockid – 方块ID
 * blockname – 方块名称
 * player - 玩家指针
-## 打开箱子 | onOpenChest
+## onOpenChest
 拦截可否：是<br>
 回传数据：
 * position – 操作方块所在位置
 * player - 玩家指针
-## 关闭箱子 | onCloseChest
+## onCloseChest
 拦截可否：否<br>
 回传数据：
 * position – 操作方块所在位置
 * player - 玩家指针
-## 打开木桶 | onOpenBarrel
+## onOpenBarrel
 拦截可否：否<br>
 回传数据：
 * position – 操作方块所在位置
 * player - 玩家指针
-## 关闭木桶 | onCloseBarrel
+## onCloseBarrel
 拦截可否：否<br>
 回传数据：
 * position – 操作方块所在位置
 * player - 玩家指针
-## 放入取出 | onContainerChange
+## onContainerChange
 拦截可否：否<br>
 回传数据：
 * itemid – 物品ID
@@ -83,17 +83,17 @@
 * blockname – 方块名称
 * slot – 操作格子位置
 * player - 玩家指针
-## 切换维度 | onChangeDimension
+## onChangeDimension
 拦截可否：是<br>
 回传数据：
 * player - 玩家指针
-## 生物死亡 | onMobDie
+## onMobDie
 拦截可否：否<br>
 回传数据：
 * dmcase – 伤害具体原因ID
 * actor1 - 死亡实体指针
 * actor2 - 伤害源实体指针
-## 生物受伤 | onMobHurt
+## onMobHurt
 `注：此监听存在相关组件setDamage用于设置伤害值`<br>
 拦截可否：是<br>
 回传数据：
@@ -101,23 +101,23 @@
 * actor1 - 死亡实体指针
 * actor2 - 伤害源实体指针
 * damage - 理论伤害值
-## 玩家重生 | onRespawn
+## onRespawn
 拦截可否：否<br>
 回传数据： 
 * player - 玩家指针
-## 聊天消息 | onChat
+## onChat
 拦截可否：否<br>
 回传数据：
 * sender – 发送者名字
 * target – 接收者名字
 * msg – 接收到的信息
 * style – 聊天类型
-## 输入文本 | onInputText
+## onInputText
 拦截可否：是<br>
 回传数据：
 * msg – 输入的文本
 * player - 玩家指针
-## 更新命令方块 | onCommandBlockUpdate
+## onCommandBlockUpdate
 拦截可否：是<br>
 回传数据：
 * player - 玩家指针
@@ -129,12 +129,12 @@
 * rawname – 命令方块名字
 * delay – 延迟
 * position – 命令方块所在位置
-## 输入指令 | onInputCommand
+## onInputCommand
 拦截可否：是<br>
 回传数据：
 * cmd – 玩家输入的指令
 * player - 玩家指针
-## 命令方块执行 | onCommandBlockPerform
+## onCommandBlockPerform
 拦截可否：是<br>
 回传数据：
 * cmd – 将被执行的指令
@@ -142,14 +142,14 @@
 * position – 执行者所在位置
 * mode – 命令方块模式
 * condition – 是否有条件
-## 世界爆炸 | onLevelExplode
+## onLevelExplode
 拦截可否：是<br>
 回传数据：
 * actor – 爆炸者实体指针
 * position – 爆炸点所在位置
 * dimensionid – 爆炸者所处维度ID
 * power – 爆炸强度
-## 玩家穿戴 | onSetArmor
+## onSetArmor
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
@@ -158,27 +158,34 @@
 * itemname – 物品名字
 * itemaux – 物品特殊值
 * slot – 操作格子位置
-## 耕地破坏 | onFallBlockTransform
+## onFallBlockTransform
 拦截可否：是<br>
 回传数据：
 * player - 玩家指针
 * position – 方块所在位置
 * dimensionid – 所处维度ID
-## 使用重生锚 | onUseRespawnAnchorBlock
+## onUseRespawnAnchorBlock
 拦截可否：是<br>
 回传数据：
 * player - 玩家指针
 * position – 方块所在位置
 * dimensionid – 所处维度ID
-## 计分板改变 | onScoreChanged
-`注：此监听存在相关组件createScoreBoardId & getScoreBoardId`<br>
+## onScoreChanged
 拦截可否：否<br>
 回传数据：
 * scoreboardid - 计分板ID
 * playersnum – 玩家分数
 * objectivename – 对象实际名称
 * objectivedisname - 对象显示名称
-## 玩家移动 | onMove
+## onMove
 拦截可否：否<br>
 回传数据：
 * player - 玩家指针
+## onPistonPush
+拦截可否：否<br>
+回传数据：
+* blockname - 方块名字
+* blockid - 方块ID
+* blockpos - 方块坐标
+* pistonpos - 活塞坐标
+* dimensionid - 维度ID
