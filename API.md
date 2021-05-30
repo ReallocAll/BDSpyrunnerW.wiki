@@ -74,6 +74,7 @@
 * pos - list - 实体坐标
 * did - long - 实体维度ID
 * isstand - bool - 实体是否站立在方块上
+* issneak - bool - 实体是否潜行
 * health - long - 实体当前生命
 * maxhealth - long - 实体最大生命
 * perm - long - 玩家权限值（可修改，有0,1,2,3,4）
@@ -103,6 +104,10 @@
 参数:float,float,float,long<br>
 返回值:none<br>
 介绍:传送玩家到指定坐标和维度<br>
+## setSize
+参数:float,float<br>
+返回值:none<br>
+介绍:更改实体的大小<br>
 ## sendCommandPacket
 参数:str<br>
 返回值:none<br>
