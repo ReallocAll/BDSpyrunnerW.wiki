@@ -189,3 +189,7 @@
 * blockpos - 方块坐标
 * pistonpos - 活塞坐标
 * dimensionid - 维度ID
+## onEndermanRandomTeleport
+拦截可否：是<br>
+回传数据：
+* actor - 实体指针

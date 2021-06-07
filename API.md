@@ -15,10 +15,6 @@
 参数:str,function<br>
 返回值:none<br>
 介绍:设置function作为str事件监听器<br>
-## setTimeout
-参数:function,long<br>
-返回值:none<br>
-介绍:延时a2(ms)执行function<br>
 ## setShareData
 参数:str,object<br>
 返回值:none<br>

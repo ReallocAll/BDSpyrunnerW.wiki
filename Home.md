@@ -4,7 +4,7 @@ pyr通过使用CPython与Detours给Python提供多种监听器和API函数，大
 # 安装
 * 您可以使用`BDXCore`或者`LiteLoader`加载pyr
 * 请前往 https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe 下载安装Python<br>
-记得勾选添加到环境变量(Path)
+记得勾选添加到`环境变量`
 * 启动后会自动创建./plugins/py目录，所有插件都需要放这个目录加载
 # 插件开发
 pyr成功加载后，即可开始编写插件了，可在以下页面获得一些帮助。
