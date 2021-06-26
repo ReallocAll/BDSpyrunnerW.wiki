@@ -3,6 +3,7 @@
 pyr通过使用CPython与Detours给Python提供多种监听器和API函数，大大简化了插件开发成本
 # 安装
 * 您可以使用`BDXCore`或者`LiteLoader`加载pyr
+* BDXCore的使用 在群文件下载BDXCore 解压到BDS根目录 然后运行Rodb 然后运行BDS 如果BDXCore 成功加载 将会自动生成 bdxcore_mod 文件夹 将pyr放入这个文件夹
 * 请前往 https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe 下载安装Python<br>
 记得勾选添加到`环境变量`
 * 启动后会自动创建./plugins/py目录，所有插件都需要放这个目录加载

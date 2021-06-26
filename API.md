@@ -51,6 +51,10 @@
 返回值:none<br>
 介绍:在xyz设放置一个结构，did是维度ID，struct是结构JSON字符串<br>
 例:`mc.setStructure(struct,x,y,z,did)`
+## getPlayerByXuid
+参数:str<br>
+返回值:Entity<br>
+介绍:根据Xuid获取玩家<br>
 ## getPlayerList
 参数:none<br>
 返回值:list<br>
@@ -74,10 +78,6 @@
 * health - long - 实体当前生命
 * maxhealth - long - 实体最大生命
 * perm - long - 玩家权限值（可修改，有0,1,2,3,4）
-<!--
-> Q:属性是储存在每个对象里吗？那样会不会很耗内存？<br>
-> A:不是，对象只存了一个实体指针，取属性时通过指针获取，相比老版本的getPlayerInfo，这种取属性的做法更加高效而且易于使用Entity的成员函数
-!-->
 ## getAllItem
 参数:none<br>
 返回值:str<br>
