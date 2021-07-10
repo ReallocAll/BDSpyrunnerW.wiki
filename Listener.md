@@ -1,6 +1,14 @@
 # 监听器关键字列表
 * 注:当只回传一个数据时，仅传递值而不传递字典
 * 设置监听器时，关键字只能是英文
+* 完整示例
+```py
+import mc
+def fn(e):
+	print(e)
+	return False
+mc.setListener('onUseItem',fn)
+```
 ## onConsoleInput
 拦截可否：是<br>
 回传数据：
@@ -145,7 +153,7 @@
 ## onLevelExplode
 拦截可否：是<br>
 回传数据：
-* actor – 爆炸者实体指针
+* actor – 爆炸者实体指针（床爆炸时该指针无效）
 * position – 爆炸点所在位置
 * dimensionid – 爆炸者所处维度ID
 * power – 爆炸强度

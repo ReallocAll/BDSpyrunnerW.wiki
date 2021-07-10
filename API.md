@@ -14,19 +14,19 @@
 ## setListener
 参数:str,function<br>
 返回值:none<br>
-介绍:设置function作为str事件监听器<br>
+介绍:设置function作为str事件监听器，function必须是只有一个参数的函数，事件触发时function将被调用，这个参数是附带的数据<br>
 ## setShareData
 参数:str,object<br>
 返回值:none<br>
-介绍:设置一个共享数据<br>
+介绍:设置一个共享数据（不推荐使用的API）<br>
 ## getShareData
 参数:str<br>
 返回值:object<br>
-介绍:获取一个共享数据<br>
+介绍:获取一个共享数据（不推荐使用的API）<br>
 ## setCommandDescription
 参数:str,str<br>
 返回值:none<br>
-介绍:设置指令说明，方便玩家补全<br>
+介绍:设置指令说明，a1为指令字符串，a2为描述，方便玩家补全<br>
 ## setServerMotd
 参数:str<br>
 返回值:none<br>
@@ -39,7 +39,7 @@
 ## setBlock
 参数:str,long,long,long,long<br>
 返回值:none<br>
-介绍:设置指定位置的方块<br>
+介绍:设置指定位置的方块，a1是方块名称，大小写必须正确，否则会失败<br>
 例:`setBlock('Stone',x,y,z,dimensionid)`
 ## getStructure 
 参数:long,long,long,long,long,long,long<br>
@@ -81,7 +81,7 @@
 ## getAllItem
 参数:none<br>
 返回值:str<br>
-介绍:获取玩家所有物品<br>
+介绍:获取玩家所有物品，返回的是JSON字符串<br>
 共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
 ## setAllItem
 参数:str<br>
@@ -138,8 +138,7 @@
 ## modifyScore
 参数:str,long,long<br>
 返回值:none<br>
-介绍:修改玩家分数<br>
-注:第三个参数是修改模式{0:set,1:add,2:remove}<br>
+介绍:修改玩家分数，第三个参数是修改模式{0:set,1:add,2:remove}<br>
 ## addLevel
 参数:long<br>
 返回值:none<br>
@@ -147,8 +146,7 @@
 ## setBossBar
 参数:str,float<br>
 返回值:none<br>
-介绍:设置玩家BOSS栏<br>
-注:a2 - 血条百分比(min:0,max:1)<br>
+介绍:设置玩家BOSS栏，a2是血条百分比(min:0,max:1)<br>
 ## removeBossBar
 参数:none<br>
 返回值:none<br>
@@ -156,7 +154,7 @@
 ## setSidebar
 参数:str,str<br>
 返回值:none<br>
-介绍:设置玩家侧边栏<br>
+介绍:设置玩家侧边栏，原理是发包<br>
 例:`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
 ## removeSidebar
 参数:none<br>
