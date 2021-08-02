@@ -78,6 +78,8 @@
 * health - int - 实体当前生命
 * maxhealth - int - 实体最大生命
 * perm - int - 玩家权限值（可修改，有0,1,2,3,4）
+* deviceid - int - 玩家设备ID
+* deviceos - int - 玩家设备操作系统（1代表Android，7代表Win10）
 ## getAllItem
 参数:none<br>
 返回值:str<br>
@@ -115,14 +117,7 @@
 ## sendTextPacket
 参数:str,int = 0<br>
 返回值:none<br>
-介绍:向玩家发送一个文本包<br>
-* Raw           = 0,//发送原始文本
-* Chat          = 1,//聊天文本
-* JukeboxPopup  = 4,
-* SystemMessage = 6,
-* Whisper       = 7,
-* Announcement  = 8,
-* TextObject    = 9,
+介绍:向玩家发送一个文本包（0为原始文本，1为聊天文本）<br>
 ## resendAllChunks
 参数:none<br>
 返回值:none<br>
