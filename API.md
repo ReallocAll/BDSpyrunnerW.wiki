@@ -106,10 +106,6 @@
 参数:float,float,float,int<br>
 返回值:none<br>
 介绍:传送玩家到指定坐标和维度<br>
-## setSize
-参数:float,float<br>
-返回值:none<br>
-介绍:更改实体的大小<br>
 ## sendCommandPacket
 参数:str<br>
 返回值:none<br>
@@ -150,6 +146,18 @@
 参数:none<br>
 返回值:none<br>
 介绍:移除玩家BOSS栏<br>
+## addTag
+参数:str<br>
+返回值:none<br>
+介绍:增加标签<br>
+## removeTag
+参数:str<br>
+返回值:none<br>
+介绍:移除标签<br>
+## getTags
+参数:none<br>
+返回值:str<br>
+介绍:获取标签<br>
 ## setSidebar
 参数:str,str<br>
 返回值:none<br>

@@ -1,6 +1,6 @@
 # 简介
 `BDSpyrunner`(以下简称pyr)是一个运行在BDS(Bedrock Dedicated Server)的的插件加载平台<br>
-pyr通过使用CPython与Detours给Python提供多种监听器和API函数，大大简化了插件开发成本
+pyr通过使用CPython与Detours给Python提供多种监听器和API函数，有效简化了插件的开发成本
 # 安装
 1. 下载BDXCore并解压到BDS根目录
 2. 运行Rodb.exe
