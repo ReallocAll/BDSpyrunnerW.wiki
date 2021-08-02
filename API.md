@@ -1,7 +1,7 @@
 # mc
 ## getVersion
 参数:none<br>
-返回值:long<br>
+返回值:int<br>
 介绍:获取pyr的版本号<br>
 ## logout
 参数:str<br>
@@ -32,22 +32,22 @@
 返回值:none<br>
 介绍:设置服务器外显名字<br>
 ## getBlock
-参数:long,long,long,long<br>
+参数:int,int,int,int<br>
 返回值:dict<br>
 介绍:获取指定位置方块信息<br>
 例:`getBlock(x,y,z,dimensionid)`
 ## setBlock
-参数:str,long,long,long,long<br>
+参数:str,int,int,int,int<br>
 返回值:none<br>
 介绍:设置指定位置的方块，a1是方块名称，大小写必须正确，否则会失败<br>
 例:`setBlock('Stone',x,y,z,dimensionid)`
 ## getStructure 
-参数:long,long,long,long,long,long,long<br>
+参数:int,int,int,int,int,int,int<br>
 返回值:str<br>
 介绍:获取两个坐标之间的结构，did是维度ID，返回值是结构JSON字符串<br>
 例:`struct = mc.getStructure(x1,y1,z1,x2,y2,z2,did)`
 ## setStructure
-参数:str,long,long,long,long<br>
+参数:str,int,int,int,int<br>
 返回值:none<br>
 介绍:在xyz设放置一个结构，did是维度ID，struct是结构JSON字符串<br>
 例:`mc.setStructure(struct,x,y,z,did)`
@@ -60,7 +60,7 @@
 返回值:list<br>
 介绍:获取玩家列表<br>
 ## setDamage
-参数:long<br>
+参数:int<br>
 返回值:none<br>
 介绍:设置生物受伤的伤害值<br>
 注:此函数仅在onMobHurt事件下调用才能生效<br>
@@ -72,12 +72,12 @@
 * uuid - str - 玩家UUID
 * xuid - str - 玩家XUID
 * pos - list - 实体坐标
-* did - long - 实体维度ID
+* did - int - 实体维度ID
 * isstand - bool - 实体是否站立在方块上
 * issneak - bool - 实体是否潜行
-* health - long - 实体当前生命
-* maxhealth - long - 实体最大生命
-* perm - long - 玩家权限值（可修改，有0,1,2,3,4）
+* health - int - 实体当前生命
+* maxhealth - int - 实体最大生命
+* perm - int - 玩家权限值（可修改，有0,1,2,3,4）
 ## getAllItem
 参数:none<br>
 返回值:str<br>
@@ -87,17 +87,21 @@
 参数:str<br>
 返回值:none<br>
 介绍:设置玩家所有物品<br>
-共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
+共有四种容器:OffHand,Inventory,Armor,EndChest<br>
+## setHand
+参数:str<br>
+返回值:none<br>
+介绍:设置玩家手中物品<br>
 ## addItem
 参数:str<br>
 返回值:none<br>
 介绍:新增物品<br>
 ## removeItem
-参数:long,long<br>
+参数:int,int<br>
 返回值:none<br>
 介绍:移除玩家背包a1格子的a2个物品<br>
 ## teleport
-参数:float,float,float,long<br>
+参数:float,float,float,int<br>
 返回值:none<br>
 介绍:传送玩家到指定坐标和维度<br>
 ## setSize
@@ -109,7 +113,7 @@
 返回值:none<br>
 介绍:模拟玩家执行命令<br>
 ## sendTextPacket
-参数:str,long = 0<br>
+参数:str,int = 0<br>
 返回值:none<br>
 介绍:向玩家发送一个文本包<br>
 * Raw           = 0,//发送原始文本
@@ -128,19 +132,19 @@
 返回值:none<br>
 介绍:断开玩家连接<br>
 ## transferServer
-参数:str,long<br>
+参数:str,int<br>
 返回值:none<br>
 介绍:传送玩家到指定服务器<br>
 ## getScore
 参数:str<br>
-返回值:long<br>
+返回值:int<br>
 介绍:获取玩家计分板分数<br>
 ## modifyScore
-参数:str,long,long<br>
+参数:str,int,int<br>
 返回值:none<br>
 介绍:修改玩家分数，第三个参数是修改模式{0:set,1:add,2:remove}<br>
 ## addLevel
-参数:long<br>
+参数:int<br>
 返回值:none<br>
 介绍:增加玩家经验等级<br>
 ## setBossBar
@@ -162,16 +166,16 @@
 介绍:移除玩家自定义侧边栏<br>
 ## sendSimpleForm
 参数:str,str,str<br>
-返回值:long<br>
+返回值:int<br>
 介绍:向指定的玩家发送一个简单表单<br>
 例:player.sendSimpleForm('致命选项', '请选择:', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')<br>
 ## sendModalForm
 参数:str,str,str,str<br>
-返回值:long<br>
+返回值:int<br>
 介绍:向指定的玩家发送一个模式对话框<br>
 例:player.sendModalForm('没有第三个选项', '请选择:', '生存', '死亡')<br>
 ## sendCustomForm
 参数:str<br>
-返回值:long<br>
+返回值:int<br>
 介绍:向指定的玩家发送一个自定义表单<br>
 例:player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')<br>
