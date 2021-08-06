@@ -80,6 +80,7 @@
 * perm - int - 玩家权限值（可修改，有0,1,2,3,4）
 * deviceid - int - 玩家设备ID
 * deviceos - int - 玩家设备操作系统（1代表Android，7代表Win10）
+* ip - str - 玩家IP
 ## getAllItem
 参数:none<br>
 返回值:str<br>
