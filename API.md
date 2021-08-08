@@ -1,4 +1,5 @@
 # mc
+mc模块的函数
 ## getVersion
 参数:none<br>
 返回值:int<br>
@@ -15,14 +16,6 @@
 参数:str,function<br>
 返回值:none<br>
 介绍:设置function作为str事件监听器，function必须是只有一个参数的函数，事件触发时function将被调用，这个参数是附带的数据<br>
-## setShareData
-参数:str,object<br>
-返回值:none<br>
-介绍:设置一个共享数据（不推荐使用的API）<br>
-## getShareData
-参数:str<br>
-返回值:object<br>
-介绍:获取一个共享数据（不推荐使用的API）<br>
 ## setCommandDescription
 参数:str,str<br>
 返回值:none<br>
@@ -64,6 +57,10 @@
 返回值:none<br>
 介绍:设置生物受伤的伤害值<br>
 注:此函数仅在onMobHurt事件下调用才能生效<br>
+## explode
+参数:float,float,float,int,float,bool,float,bool<br>
+返回值:none<br>
+介绍:产生一个爆炸(a1~a3 xyz,a4 did,a5 power,a6 destroy,a7 range,a8 fire)<br>
 ---
 # Entity
 所有玩家和实体指针都存放在这个类中
