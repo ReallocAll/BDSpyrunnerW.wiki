@@ -12,6 +12,7 @@ mc模块的函数
 参数:str<br>
 返回值:none<br>
 介绍:执行一条控制台命令<br>
+例:`mc.runcmd("say test message")`
 ## setListener
 参数:str,function<br>
 返回值:none<br>
@@ -28,12 +29,12 @@ mc模块的函数
 参数:int,int,int,int<br>
 返回值:dict<br>
 介绍:获取指定位置方块信息<br>
-例:`getBlock(x,y,z,dimensionid)`
+例:`mc.getBlock(x,y,z,dimensionid)`
 ## setBlock
 参数:str,int,int,int,int<br>
 返回值:none<br>
 介绍:设置指定位置的方块，a1是方块名称，大小写必须正确，否则会失败<br>
-例:`setBlock('Stone',x,y,z,dimensionid)`
+例:`mc.setBlock('Stone',x,y,z,dimensionid)`
 ## getStructure 
 参数:int,int,int,int,int,int,int<br>
 返回值:str<br>
