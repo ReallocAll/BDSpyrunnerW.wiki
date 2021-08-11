@@ -22,10 +22,12 @@ mc模块的函数
 参数:str,str<br>
 返回值:none<br>
 介绍:设置指令说明，a1为指令字符串，a2为描述，方便玩家补全<br>
+例:`mc.setCommandDescription("cmd","我是 /cmd 命令的描述")`
 ## setServerMotd
 参数:str<br>
 返回值:none<br>
 介绍:设置服务器外显名字<br>
+例:`mc.setServerMotd("我是服务器的MOTD")`
 ## getBlock
 参数:int,int,int,int<br>
 返回值:dict<br>
