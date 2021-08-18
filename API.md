@@ -65,7 +65,6 @@ mc模块的函数
 参数:float,float,float,int,float,bool,float,bool<br>
 返回值:none<br>
 介绍:产生一个爆炸(a1~a3 xyz,a4 did,a5 power,a6 destroy,a7 range,a8 fire)<br>
----
 # Entity
 所有玩家和实体指针都存放在这个类中
 ## 属性列表
