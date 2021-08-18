@@ -25,3 +25,24 @@ mc.setListener('onUseItem',onUseItem)
 ```
 保存并启动BDS，进入服务器，
 当你使用物品时，一些相关的数据就会打印的控制台上。
+### 3. 获取实体数据
+有了监听器回传的这些数据，我们该怎么处理呢？<br>
+来看下面这个例子
+```py
+import mc
+def onUseItem(e):
+	p = e['player']
+	pos = p.pos
+	print(p.name + '在' + str(pos) + '使用了物品')
+	p.sendTextPacket(p.name + '在' + str(pos) + '使用了物品')
+mc.setListener('onUseItem',onUseItem)
+```
+将文件保存为`UTF-8`格式以支持中文<br>
+启动BDS，进入游戏测试，你将在控制台看到输出<br>
+实际上p是Entity类的一个对象，name和pos则是它的属性，<br>
+sendTextPacket是它的成员函数。
+### 4. 未完待续...
+
+## 结束
+> 好了现在你已经完全掌握了插件开发的基础内容<br>
+> 去尽情发挥创造力吧！

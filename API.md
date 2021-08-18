@@ -1,70 +1,39 @@
 # mc
 mc模块的函数
-## getVersion
-参数:none<br>
-返回值:int<br>
-介绍:获取pyr的版本号<br>
-## logout
-参数:str<br>
-返回值:none<br>
-介绍:向控制台发送输出消息(可拦截)<br>
-## runcmd
-参数:str<br>
-返回值:none<br>
-介绍:执行一条控制台命令<br>
-例:`mc.runcmd("say test message")`
-## setListener
-参数:str,function<br>
-返回值:none<br>
-介绍:设置function作为str事件监听器，function必须是只有一个参数的函数，事件触发时function将被调用，这个参数是附带的数据<br>
-例:`mc.setListener('onUseItem',fn)`
-## setCommandDescription
-参数:str,str<br>
-返回值:none<br>
-介绍:设置指令说明，a1为指令字符串，a2为描述，方便玩家补全<br>
-例:`mc.setCommandDescription("cmd","我是 /cmd 命令的描述")`
-## setServerMotd
-参数:str<br>
-返回值:none<br>
-介绍:设置服务器外显名字<br>
-例:`mc.setServerMotd("我是服务器的MOTD")`
-## getBlock
-参数:int,int,int,int<br>
-返回值:dict<br>
-介绍:获取指定位置方块信息<br>
-例:`mc.getBlock(x,y,z,dimensionid)`
-## setBlock
-参数:str,int,int,int,int<br>
-返回值:none<br>
-介绍:设置指定位置的方块，a1是方块名称，大小写必须正确，否则会失败<br>
-例:`mc.setBlock('Stone',x,y,z,dimensionid)`
-## getStructure 
-参数:int,int,int,int,int,int,int<br>
-返回值:str<br>
-介绍:获取两个坐标之间的结构，did是维度ID，返回值是结构JSON字符串<br>
-例:`struct = mc.getStructure(x1,y1,z1,x2,y2,z2,did)`
-## setStructure
-参数:str,int,int,int,int<br>
-返回值:none<br>
-介绍:在xyz设放置一个结构，did是维度ID，struct是结构JSON字符串<br>
-例:`mc.setStructure(struct,x,y,z,did)`
-## getPlayerByXuid
-参数:str<br>
-返回值:Entity<br>
-介绍:根据Xuid获取玩家<br>
-## getPlayerList
-参数:none<br>
-返回值:list<br>
-介绍:获取玩家列表<br>
-## setDamage
-参数:int<br>
-返回值:none<br>
-介绍:设置生物受伤的伤害值<br>
-注:此函数仅在onMobHurt事件下调用才能生效<br>
-## explode
-参数:float,float,float,int,float,bool,float,bool<br>
-返回值:none<br>
-介绍:产生一个爆炸(a1~a3 xyz,a4 did,a5 power,a6 destroy,a7 range,a8 fire)<br>
+> 本文格式：
+> 函数原型
+> 介绍
+## getVersion() -> int
+获取pyr的版本号
+## logout(msg:str) -> None
+标准输出流向控制台发送输出消息(可拦截)
+## runcmd(cmd:str) -> None
+执行一条控制台命令
+## setListener(key:str,callback:function) -> None
+将callback与key事件绑定，事件触发时callback将会被调用，
+可用的key可在Listener界面查询
+## setCommandDescription(cmd:str,description:str,callback:function = None) -> None
+设置指令说明，参数三是可选参数，
+用于触发命令回调，回调函数原型：callback(player:mc.Entity) -> None
+## setServerMotd(motd:str)
+设置服务器外显名字
+## getBlock(x:int,y:int,z:int,did:int) -> dict
+获取指定位置方块信息
+## setBlock(name:str,x:int,y:int,z:int,did:int) -> none
+设置指定位置的方块，name必须使用驼峰式，如RedStoneOre<br>
+## getStructure(x1:int,y1:int,z1:int,x2:int,y2:int,z2:int,did:int) -> str
+获取两个坐标之间的结构nbt数据
+## setStructure(data:str,x:int,y:int,z:int,did:int)
+在(x,y,z)处设放置一个结构，data是结构JSON字符串<br>
+## getPlayerByXuid(xuid:str) -> mc.Entity
+根据Xuid获取玩家
+## getPlayerList() -> list
+获取在线玩家列表
+## setDamage(dmg:int) -> None
+设置生物受伤的伤害值<br>
+注:此函数仅在onMobHurt事件下调用才能生效
+## explode(x:float,y:float,z:float,did:int,power:fliat,destroy:bool,range:float,fire:bool) -> None
+产生爆炸
 # Entity
 所有玩家和实体指针都存放在这个类中
 ## 属性列表
