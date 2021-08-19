@@ -205,3 +205,56 @@ mc.setListener('onUseItem',fn)
 拦截可否：是<br>
 回传数据：
 * actor - 实体指针
+## onServerStarted 服务器开服完成
+拦截可否：否<br>
+回传数据：
+* none - 无
+## onDropItem 玩家丢出物品
+拦截可否：是<br>
+回传数据：
+* player - 玩家指针
+* itemid - 物品ID
+* itemcount - 物品数量
+* itemname - 物品名
+* itemaux - 物品特殊值
+## onTakeIte 玩家捡起物品
+拦截可否：是<br>
+回传数据：
+* player - 玩家指针
+* actor - 被捡起物品的指针
+## onRide 生物骑乘
+拦截可否：是<br>
+回传数据：
+* actor1 - 骑乘者指针
+* actor2 - 被骑乘者指针
+## onUseFrameBlock 操作展示框
+拦截可否：是<br>
+回传数据：
+* player - 玩家指针
+* blockpos - 方块坐标
+* dimensionid - 方块维度
+## onJump 玩家跳跃
+拦截可否：否<br>
+回传数据：
+* player - 玩家指针
+## onSneak 玩家潜行
+拦截可否：否<br>
+回传数据：
+*player - 玩家指针
+## onBlockInteracted 方块接受玩家互动
+拦截可否：是<br>
+回传数据：
+* player - 玩家指针
+* blockpos - 方块坐标
+* blockname - 方块名
+* blockid - 方块ID
+* dimensionid - 方块维度
+## onBlockExploded 方块被爆炸破坏
+拦截可否：否<br>
+回传数据：
+* actor - 爆炸实体指针
+* blockpos - 方块坐标
+* blockname - 方块名
+* blockid - 方块ID
+* dimensionid - 方块维度
+
