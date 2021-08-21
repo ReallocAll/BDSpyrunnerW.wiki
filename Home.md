@@ -45,8 +45,8 @@ sendTextPacket是它的成员函数。
 
 ## 扩展
 除了上面的例子外，我们还提供了丰富的其他接口：
-* [API](API.md)
-* [Listener](Listener.md)
+* [API](https://github.com/twoone-3/BDSpyrunner/wiki/API)
+* [Listener](https://github.com/twoone-3/BDSpyrunner/wiki/Listener)
 ## 结束
 > 好了现在你已经完全掌握了插件开发的基础内容<br>
 > 去尽情发挥创造力吧！
