@@ -1,6 +1,8 @@
-> 本文格式：
-> 函数原型
-> 介绍
+函数描述格式：
+```
+函数原型
+介绍
+```
 # mc
 介绍：`mc`是BDSpyrunner的一个内置模块
 ## minVersionRequire() -> None
