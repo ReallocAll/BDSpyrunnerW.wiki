@@ -1,10 +1,12 @@
-# mc
-mc模块的函数
 > 本文格式：
 > 函数原型
 > 介绍
+# mc
+介绍：`mc`是BDSpyrunner的一个内置模块
+## minVersionRequire() -> None
+插件需求的最低pyr版本，如果小于这个版本，则抛出异常
 ## getVersion() -> int
-获取pyr的版本号
+获取pyr的版本号（弃用）
 ## logout(msg:str) -> None
 标准输出流向控制台发送输出消息(可拦截)
 ## runcmd(cmd:str) -> None
@@ -15,6 +17,13 @@ mc模块的函数
 ## setCommandDescription(cmd:str,description:str,callback:function = None) -> None
 设置指令说明，参数三是可选参数，
 用于触发命令回调，回调函数原型：callback(player:mc.Entity) -> None
+## getPlayerByXuid(xuid:str) -> mc.Entity
+根据Xuid获取玩家
+## getPlayerList() -> list
+获取在线玩家列表
+## setDamage(dmg:int) -> None
+设置生物受伤的伤害值<br>
+注:此函数仅在`onMobHurt`事件下调用才能生效
 ## setServerMotd(motd:str)
 设置服务器外显名字
 ## getBlock(x:int,y:int,z:int,did:int) -> dict
@@ -24,131 +33,76 @@ mc模块的函数
 ## getStructure(x1:int,y1:int,z1:int,x2:int,y2:int,z2:int,did:int) -> str
 获取两个坐标之间的结构nbt数据
 ## setStructure(data:str,x:int,y:int,z:int,did:int)
-在(x,y,z)处设放置一个结构，data是结构JSON字符串<br>
-## getPlayerByXuid(xuid:str) -> mc.Entity
-根据Xuid获取玩家
-## getPlayerList() -> list
-获取在线玩家列表
-## setDamage(dmg:int) -> None
-设置生物受伤的伤害值<br>
-注:此函数仅在onMobHurt事件下调用才能生效
-## explode(x:float,y:float,z:float,did:int,power:fliat,destroy:bool,range:float,fire:bool) -> None
+在(x,y,z)处设放置一个结构，data为结构JSON字符串
+## explode(x:float,y:float,z:float,did:int,power:float,destroy:bool,range:float,fire:bool) -> None
 产生爆炸
-# Entity
-所有玩家和实体指针都存放在这个类中
-## 属性列表
-* name - str - 实体名字（可修改）
-* uuid - str - 玩家UUID
-* xuid - str - 玩家XUID
-* pos - list - 实体坐标
-* did - int - 实体维度ID
-* isstand - bool - 实体是否站立在方块上
-* issneak - bool - 实体是否潜行
-* health - int - 实体当前生命
-* maxhealth - int - 实体最大生命
-* perm - int - 玩家权限值（可修改，有0,1,2,3,4）
-* deviceid - int - 玩家设备ID
-* deviceos - int - 玩家设备操作系统（1代表Android，7代表Win10）
-* ip - str - 玩家IP
-## getAllItem
-参数:none<br>
-返回值:str<br>
-介绍:获取玩家所有物品，返回的是JSON字符串<br>
-共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
-## setAllItem
-参数:str<br>
-返回值:none<br>
-介绍:设置玩家所有物品<br>
-共有四种容器:OffHand,Inventory,Armor,EndChest<br>
-## setHand
-参数:str<br>
-返回值:none<br>
-介绍:设置玩家手中物品<br>
-## addItem
-参数:str<br>
-返回值:none<br>
-介绍:新增物品<br>
-## removeItem
-参数:int,int<br>
-返回值:none<br>
-介绍:移除玩家背包a1格子的a2个物品<br>
-## teleport
-参数:float,float,float,int<br>
-返回值:none<br>
-介绍:传送玩家到指定坐标和维度<br>
-## sendCommandPacket
-参数:str<br>
-返回值:none<br>
-介绍:模拟玩家执行命令<br>
-## sendTextPacket
-参数:str,int = 0<br>
-返回值:none<br>
-介绍:向玩家发送一个文本包（0为原始文本，1为聊天文本）<br>
-## resendAllChunks
-参数:none<br>
-返回值:none<br>
-介绍:刷新玩家区块<br>
-## disconnect
-参数:str<br>
-返回值:none<br>
-介绍:断开玩家连接<br>
-## transferServer
-参数:str,int<br>
-返回值:none<br>
-介绍:传送玩家到指定服务器<br>
-## getScore
-参数:str<br>
-返回值:int<br>
-介绍:获取玩家计分板分数<br>
-## modifyScore
-参数:str,int,int<br>
-返回值:none<br>
-介绍:修改玩家分数，第三个参数是修改模式{0:set,1:add,2:remove}<br>
-## addLevel
-参数:int<br>
-返回值:none<br>
-介绍:增加玩家经验等级<br>
-## setBossBar
-参数:str,float<br>
-返回值:none<br>
-介绍:设置玩家BOSS栏，a2是血条百分比(min:0,max:1)<br>
-## removeBossBar
-参数:none<br>
-返回值:none<br>
-介绍:移除玩家BOSS栏<br>
-## addTag
-参数:str<br>
-返回值:none<br>
-介绍:增加标签<br>
-## removeTag
-参数:str<br>
-返回值:none<br>
-介绍:移除标签<br>
-## getTags
-参数:none<br>
-返回值:str<br>
-介绍:获取标签<br>
-## setSidebar
-参数:str,str<br>
-返回值:none<br>
-介绍:设置玩家侧边栏，原理是发包<br>
-例:`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`<br>
-## removeSidebar
-参数:none<br>
-返回值:none<br>
-介绍:移除玩家自定义侧边栏<br>
-## sendSimpleForm
-参数:str,str,str<br>
-返回值:int<br>
-介绍:向指定的玩家发送一个简单表单<br>
-例:player.sendSimpleForm('致命选项', '请选择:', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')<br>
-## sendModalForm
-参数:str,str,str,str<br>
-返回值:int<br>
-介绍:向指定的玩家发送一个模式对话框<br>
-例:player.sendModalForm('没有第三个选项', '请选择:', '生存', '死亡')<br>
-## sendCustomForm
-参数:str<br>
-返回值:int<br>
-介绍:向指定的玩家发送一个自定义表单<br>
-例:player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')<br>
+## spawnItem(data:str,x:int,y:int,z:int,did:int)
+生成一个掉落物，data为物品JSON字符串
+## class Entity
+介绍：实体类，包括玩家、生物、实体。
+### Entity的属性
+1. name - str - 实体名字（可修改）
+2. uuid - str - 玩家UUID
+3. xuid - str - 玩家XUID
+4. pos - list - 实体坐标
+5. did - int - 实体维度ID
+6. isstand - bool - 实体是否站立在方块上
+7. issneak - bool - 实体是否潜行
+8. health - int - 实体当前生命
+9. maxhealth - int - 实体最大生命
+10. perm - int - 玩家权限值（可修改，有0,1,2,3,4）
+11. deviceid - int - 玩家设备ID
+12. deviceos - int - 玩家设备操作系统（1代表Android，7代表Win10）
+13. ip - str - 玩家IP
+### getAllItem() -> str
+获取玩家所有物品，返回值为JSON字符串，共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
+### setAllItem(data:str) -> None
+设置玩家所有物品，data为JSON字符串，共有四种容器:OffHand,Inventory,Armor,EndChest<br>
+### setHand(data:str) -> None
+设置玩家手中物品，data为JSON字符串
+### addItem(data:str) -> None
+为玩家新添物品，data为JSON字符串
+### removeItem(slot:int,count:int) -> None
+移除玩家背包slot格子的count个物品
+### teleport(x:float,y:float,z:float,did:int) -> None
+传送玩家到指定坐标和维度
+### sendCommandPacket(cmd:str) -> None
+模拟玩家发送命令包，也就是替玩家执行命令
+### sendTextPacket(msg:str,type:int = 0) -> None
+模拟玩家发送文本包，type = 0为原始文本，相当于指令tellraw，type = 1为聊天文本，相当于玩家说话
+### resendAllChunks() -> None
+重新发送玩家客户端的地图区块，可能造成亮度渲染问题
+### disconnect(msg:str = '')
+断开玩家连接，msg将显示在玩家断开连接后的屏幕上
+### transferServer(ip:str,port:int) -> None
+传送玩家到指定服务器
+### getScore(scoreboard:str) -> int
+获取玩家在名为scoreboard的计分板的分数
+### modifyScore(scoreboard:str,count:int,modifytype:int) -> None
+修改玩家在名为scoreboard的计分板的分数，modifytype对应如下操作{0:set,1:add,2:remove}（不会有人看不懂英文吧）
+### addLevel(level:int) -> None
+增加玩家经验等级
+### setBossBar(msg:str,percent:float) -> None
+设置玩家BOSS栏，percent是血条百分比(min:0,max:1)
+### removeBossBar() -> None
+移除玩家BOSS栏
+### addTag(name:str) -> None
+增加标签
+### removeTag(name:str) -> None
+移除标签
+### getTags() -> list
+获取标签
+### setSidebar(title:str,content:str) -> None
+设置玩家侧边栏<br>
+例:`player.setSidebar('自定义侧边栏', '{"第一行":0, "第二行":2, "我在哪行?":3}')`
+### removeSidebar() -> None
+移除玩家自定义侧边栏
+### sendSimpleForm(title:str,content:str,data:str) -> int
+向指定的玩家发送一个简单表单<br>
+例:player.sendSimpleForm('致命选项', '请选择:', '[{"text":"生存"},{"text":"死亡"},{"text":"求助"}]')
+### sendModalForm(title:str,content:str,option1:str,option2:str) -> int
+向指定的玩家发送一个模式对话框<br>
+例:player.sendModalForm('没有第三个选项', '请选择:', '生存', '死亡')
+### sendCustomForm(data:str) -> int
+向指定的玩家发送一个自定义表单<br>
+例:player.sendCustomForm('{"content":[{"type":"label","text":"这是一个文本标签"},{"placeholder":"水印文本","default":"","type":"input","text":""},{"default":true,"type":"toggle","text":"开关~或许是吧"},{"min":0.0,"max":10.0,"step":2.0,"default":3.0,"type":"slider","text":"游标滑块！？"},{"default":1,"steps":["Step1","Step2","Step 3"],"type":"step_slider","text":"矩阵滑块？!"},{"default":1,"options":["Option 1","Option2","Option3"],"type":"dropdown","text":"如你所见 下拉框"}], "type":"custom_form","title":"这是一个自定义窗体"}')
