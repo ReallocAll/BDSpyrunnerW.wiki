@@ -303,4 +303,4 @@ setListener会将第一个参数转换成事件代码<br>
 回传数据：
 * player - 玩家
 * text - 文本内容
-* pos - 坐标
+* position - 坐标
