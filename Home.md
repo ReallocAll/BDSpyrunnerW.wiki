@@ -2,8 +2,8 @@
 欢迎来到`BDSpyrunner Wiki`！  
 此wiki将帮助你开发适用于BDSpyrunner的插件。
 ## 要求
-1. 已经阅读了README并且成功安装BDSpyrunner。
-2. 学会了Python3的基本语法，可前往[菜鸟教程](https://www.runoob.com/python3/python3-tutorial.html)学习。
+1. 阅读了README并且成功安装了pyr。
+2. 掌握Python3的相关知识，可前往[菜鸟教程](https://www.runoob.com/python3/python3-tutorial.html)学习。
 3. 有一颗善于钻研的心。
 ## 开始
 如果你已经了满足上面的要求就可以开始写插件了
@@ -41,8 +41,6 @@ mc.setListener('onUseItem',onUseItem)
 启动BDS，进入游戏测试，你将在控制台看到输出  
 实际上p是Entity类的一个对象，name和pos则是它的属性，  
 sendTextPacket是它的成员函数。
-### 4. 未完待续...
-
 ## 扩展
 除了上面的例子外，我们还提供了丰富的其他接口：
 * [API](https://github.com/twoone-3/BDSpyrunner/wiki/API)
