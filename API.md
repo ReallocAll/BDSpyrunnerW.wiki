@@ -7,8 +7,8 @@
 介绍：`mc`是BDSpyrunner的一个内置模块
 ## minVersionRequire() -> None
 插件需求的最低pyr版本，如果小于这个版本，则抛出异常
-## getVersion() -> int
-获取pyr的版本号（弃用）
+## getBDSVersion() -> str
+获取BDS的版本号
 ## logout(msg:str) -> None
 标准输出流向控制台发送输出消息(可拦截)
 ## runcmd(cmd:str) -> None
@@ -34,12 +34,16 @@
 设置指定位置的方块，name必须使用驼峰式，如RedStoneOre<br>
 ## getStructure(x1:int,y1:int,z1:int,x2:int,y2:int,z2:int,did:int) -> str
 获取两个坐标之间的结构nbt数据
-## setStructure(data:str,x:int,y:int,z:int,did:int)
+## setStructure(data:str,x:int,y:int,z:int,did:int) -> None
 在(x,y,z)处设放置一个结构，data为结构JSON字符串
 ## explode(x:float,y:float,z:float,did:int,power:float,destroy:bool,range:float,fire:bool) -> None
 产生爆炸
-## spawnItem(data:str,x:int,y:int,z:int,did:int)
+## spawnItem(data:str,x:int,y:int,z:int,did:int) -> None
 生成一个掉落物，data为物品JSON字符串
+## isSlimeChunk(x:int,y:int) -> Boolean
+检查是否为史莱姆区块
+## setSignBlockMessage(msg:str,x:int,y:int,z:int,did:int) -> None
+设置牌子文字
 ## class Entity
 介绍：实体类，包括玩家、生物、实体。
 ### Entity的属性
