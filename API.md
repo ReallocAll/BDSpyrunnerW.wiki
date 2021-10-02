@@ -31,7 +31,7 @@
 ## getBlock(x:int,y:int,z:int,did:int) -> dict
 获取指定位置方块信息
 ## setBlock(name:str,x:int,y:int,z:int,did:int) -> none
-设置指定位置的方块，name必须使用驼峰式，如RedStoneOre<br>
+设置指定位置的方块，name必须使用驼峰式，如RedStoneOre
 ## getStructure(x1:int,y1:int,z1:int,x2:int,y2:int,z2:int,did:int) -> str
 获取两个坐标之间的结构nbt数据
 ## setStructure(data:str,x:int,y:int,z:int,did:int) -> None
@@ -47,19 +47,19 @@
 ## class Entity
 介绍：实体类，包括玩家、生物、实体。
 ### Entity的属性
-1. name - str - 实体名字（可修改）
-2. uuid - str - 玩家UUID
-3. xuid - str - 玩家XUID
-4. pos - list - 实体坐标
-5. did - int - 实体维度ID
-6. isstand - bool - 实体是否站立在方块上
-7. issneak - bool - 实体是否潜行
-8. health - int - 实体当前生命
-9. maxhealth - int - 实体最大生命
-10. perm - int - 玩家权限值（可修改，有0,1,2,3,4）
-11. deviceid - int - 玩家设备ID
-12. deviceos - int - 玩家设备操作系统（1代表Android，7代表Win10）
-13. ip - str - 玩家IP
+1. name:str - 实体名字（可修改）
+2. uuid:str - 玩家UUID
+3. xuid:str - 玩家XUID
+4. pos:list - 实体坐标
+5. did:int - 实体维度ID
+6. is_standing:bool - 实体是否站立在方块上
+7. is_sneaking:bool - 实体是否潜行
+8. health:int - 实体当前生命
+9. maxhealth:int - 实体最大生命
+10. perm:int - 玩家权限值（可修改，有0,1,2,3,4）
+11. platform_online_id:str - 玩家设备ID
+12. platform:int - 玩家设备操作系统（1代表Android，7代表Win10）
+13. IP:str - 玩家IP
 ### getAllItem() -> str
 获取玩家所有物品，返回值为JSON字符串，共有五种容器:Hand,OffHand,Inventory,Armor,EndChest<br>
 ### setAllItem(data:str) -> None
