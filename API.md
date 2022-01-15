@@ -5,8 +5,6 @@
 ```
 # mc
 介绍：`mc`是BDSpyrunner的一个内置模块
-## minVersionRequire(minjar:int,minor:int,micro:int) -> None
-插件需求的最低pyr版本，如果小于这个版本，则抛出异常
 ## getBDSVersion() -> str
 获取BDS的版本号
 ## logout(msg:str) -> None
