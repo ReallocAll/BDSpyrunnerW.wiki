@@ -14,7 +14,7 @@
 ## setListener(key:str,callback:function) -> None
 将callback与key事件绑定，事件触发时callback将会被调用，
 可用的key可在Listener界面查询
-## setCommandDescription(cmd:str,description:str,callback:function = None) -> None
+## registerCommand(cmd:str,callback:function，description:str) -> None
 设置指令说明，参数三是可选参数，
 用于触发命令回调，回调函数原型：callback(player:mc.Entity) -> None
 ## getPlayerByXuid(xuid:str) -> mc.Entity
